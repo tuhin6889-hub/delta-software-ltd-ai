@@ -1,0 +1,13 @@
+{
+  "name": "Delta Client — সবার ইন্টারনেট",
+  "short_name": "Delta Client",
+  "description": "Delta Software LTD client self-care: CID login, bill payment, Live TV, Priya support",
+  "start_url": "index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    { "src": "assets/delta-logo.png", "sizes": "554x554", "type": "image/png", "purpose": "any" }
+  ]
+}
