@@ -1,0 +1,14 @@
+services:
+  whatsapp-qr:
+    build: .
+    container_name: delta-whatsapp-qr
+    restart: unless-stopped
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+      - WA_API_KEY=${WA_API_KEY:-change-me-strong-secret}
+      - CORS_ORIGIN=${CORS_ORIGIN:-*}
+      - SESSIONS_DIR=/app/sessions
+    volumes:
+      - ./sessions:/app/sessions

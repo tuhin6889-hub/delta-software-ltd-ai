@@ -1,0 +1,21 @@
+{
+  "name": "delta-whatsapp-qr-service",
+  "version": "1.0.0",
+  "description": "Delta Software LTD — WhatsApp Business QR connect microservice (Baileys). Panel CRM থেকে QR স্ক্যান করে WhatsApp যুক্ত করা ও message পাঠানো।",
+  "main": "server.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.3.1",
+    "express": "^4.21.2",
+    "pino": "^9.5.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  }
+}

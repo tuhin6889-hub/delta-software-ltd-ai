@@ -327,7 +327,7 @@ details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin
             <h2 id="greetTitle">Welcome, Mahamudul Hasan</h2>
             <p>Delta <b>সবার ইন্টারনেট</b> — আজকের লাইভ নেটওয়ার্ক ও বিলিং সামারি এক নজরে</p>
             <div class="hero-chips">
-              <span class="hero-chip">🏢 Delta Demo ISP</span>
+              <span class="hero-chip">🏢 Delta Software LTD</span>
               <span class="hero-chip">📅 <span id="liveDate">—</span></span>
               <span class="hero-chip">👨‍💼 Branch Manager: Mahamudul Hasan</span><span class="hero-chip" id="roleChip">🔐 Super Admin: Mahamudul Hasan</span><span class="hero-chip" onclick="window.open('https://delta-software-ltd.vercel.app','_blank')" style="cursor:pointer">🌐 Official Website ↗</span><span class="hero-chip" onclick="go('help')" style="cursor:pointer;display:inline-flex;gap:7px;align-items:center"><span class="wa-qr" style="width:26px;height:26px;border-radius:6px;display:inline-block"></span> WhatsApp QR Support →</span>
             </div>
@@ -692,7 +692,32 @@ details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin
         </div>
 
         <div class="grid2">
-          <div class="panel" style="margin:0"><h3>☎️ Helpline</h3><div class="sub">Delta Software LTD support</div>
+          <div class="panel" id="waCard" style="border:2px solid #16a34a;background:linear-gradient(135deg,#f0fdf4,#ffffff);scroll-margin-top:86px">
+          <h3>📱 WhatsApp Business QR Connect (CRM)</h3>
+          <div class="sub">QR স্ক্যান করে আপনার WhatsApp নম্বর panel-এর সাথে যুক্ত করুন — CRM থেকে message পাঠানো যাবে। Service: <b>delta-whatsapp-qr-service</b> (VPS/Docker-এ চালান; Vercel serverless-এ চলবে না)</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0">
+            <div><label>Service URL</label><input id="waSvcUrl" class="field" value="http://localhost:4001" placeholder="http://localhost:4001"></div>
+            <div><label>API Key</label><input id="waApiKey" type="password" class="field" placeholder="WA_API_KEY (server-এর সাথে একই)"></div>
+            <div><label>Tenant ID</label><input id="waTenant" class="field" value="delta-main"></div>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+            <button class="btn btn-green" onclick="waConnect()">🔗 QR Connect</button>
+            <button class="btn btn-ghost" onclick="waRefresh(true)">↻ Status Refresh</button>
+            <button class="btn btn-ghost" onclick="waDisconnect()">Disconnect</button>
+            <span style="font-weight:700">স্ট্যাটাস: <b id="waStatus">idle</b> <span id="waUser" style="color:#16a34a"></span></span>
+          </div>
+          <div id="waQrWrap" style="display:none;text-align:center;margin-top:16px">
+            <img id="waQrImg" alt="WhatsApp QR" style="width:240px;height:240px;border:2px solid #16a34a;border-radius:12px;background:#fff">
+            <p style="color:#475569;font-size:13px;margin:10px 0 0">ফোনের WhatsApp → <b>Linked Devices → Link a Device</b> দিয়ে এই QR স্ক্যান করুন।</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:16px">
+            <div><label>Test Message — Phone</label><input id="waPhone" class="field" placeholder="01719-394430"></div>
+            <div><label>Message</label><input id="waMsg" class="field" placeholder="Delta Software LTD থেকে test message"></div>
+          </div>
+          <button class="btn btn-sm" style="margin-top:10px;background:#16a34a;color:#fff" onclick="waSendTest()">💬 Test Message পাঠান</button>
+          <p id="waNote" style="color:#64748b;font-size:12px;margin:12px 0 0;line-height:1.7">ℹ️ Baileys (unofficial) service — dedicated VPS/IP-তে চালান, rate-limit মানুন, নম্বর ban-এর ঝুঁকি থাকে। Panel HTTPS (Vercel) হলে service-এর HTTPS URL দিন (mixed content block হবে)।</p>
+        </div>
+        <div class="panel" style="margin:0"><h3>☎️ Helpline</h3><div class="sub">Delta Software LTD support</div>
             <p style="line-height:2"><b>Branch Manager:</b> <b>Mahamudul Hasan</b><br><b>WhatsApp Business:</b> <a href="https://wa.me/8801719394430" target="_blank"><b>01719-394430</b></a> 💬<br><b>Email:</b> <a href="mailto:sminternet.wifi@gmail.com"><b>sminternet.wifi@gmail.com</b></a><br><b>Facebook Page:</b> <a href="https://www.facebook.com/share/1N6CnBmPkD/" target="_blank"><b>facebook.com/share/1N6CnBmPkD</b></a><br><b>Official Website:</b> <a href="https://delta-software-ltd.vercel.app" target="_blank"><b>delta-software-ltd.vercel.app</b></a><br><b>Website Hotline:</b> 09611-678064<br><b>Hours:</b> Every day, 9 AM — 11 PM</p><a class="btn btn-green btn-sm" href="https://wa.me/8801719394430" target="_blank" style="text-decoration:none;display:inline-block;margin-bottom:12px">💬 WhatsApp-e Message Korun</a> <a class="btn btn-sm" href="https://www.facebook.com/share/1N6CnBmPkD/" target="_blank" style="text-decoration:none;display:inline-block;margin-bottom:12px;background:#1877f2">f Facebook Page</a><br>
             <button class="btn" onclick="togglePriya(true)">🎙 Priya Voice Agent-ke Jiggasha Koren</button></div>
           <div class="panel" style="margin:0"><h3>🎫 New Support Ticket</h3><div class="sub">Ticket khulle Complaints list e jabe</div>
@@ -943,7 +968,7 @@ details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin
       </section>
       <section class="view" id="view-ibilldeep">
         <style>
-        .deepwrap{display:grid;grid-template-columns:235px 1fr;gap:14px;align-items:start}@media(max-width:900px){.deepwrap{grid-template-columns:1fr}}
+        .deepwrap{display:block}
         .deepside{background:linear-gradient(180deg,#6d28d9 0%,#7e22ce 45%,#a855f7 100%);border-radius:18px;padding:15px;color:#fff}
         .deepgroup{display:flex;align-items:center;gap:9px;background:#ffffff26;border:1px solid #ffffff33;border-radius:13px;padding:11px 12px;cursor:pointer;font-weight:800;font-size:14px;margin-top:8px}
         .deepnavbtn{display:flex;gap:7px;align-items:center;width:100%;text-align:left;background:transparent;border:0;color:#f3e8ff;padding:8px 10px;border-radius:10px;font-size:13.5px;cursor:pointer}
@@ -962,11 +987,6 @@ details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin
         .deepsearch{height:34px;border-radius:999px;border:1px solid #e2e8f0;padding:0 14px;width:185px;background:#fff;color:#1e293b}
         </style>
         <div class="deepwrap">
-          <div class="deepside">
-            <button class="deepnavbtn" style="background:#ffffff1f" onclick="go('dashboard')">← My Dashboard-এ ফিরুন</button>
-            <div class="deepgroup" onclick="toggleDeepGroup()"><span id="deepGroupIcon">▦</span><span id="deepGroupTitle" style="flex:1">Group</span><span id="deepGroupChevron">⌄</span></div>
-            <div id="deepSubNav" style="display:flex;flex-direction:column;gap:2px;margin-top:10px"></div>
-          </div>
           <div class="deepcard">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
               <p id="deepCrumb" style="margin:0;font-size:14px"></p>
@@ -1192,7 +1212,7 @@ $('smsForm').onsubmit=e=>{e.preventDefault();if(smsBalance<1){toast('SMS balance
 function renderReports(){const recv=bills.filter(b=>b.status!=='Paid').reduce((s,b)=>s+b.amount,0);$('repRecv').textContent=bdt(recv);$('repNet').textContent=bdt(payments.reduce((s,p)=>s+p.amount,0)-12450)}
 function renderHelp(){$('videoGrid').innerHTML=videos.map(v=>'<div class="video-card"><div style="font-size:26px;color:#dc2626">'+v.e+'</div><b>'+v.t+'</b><div style="color:#64748b;font-size:13px;margin:5px 0 12px">'+v.d+'</div><button class="btn btn-sm" onclick="toast(\'Demo video player — ekhane real tutorial bosbe\')">Watch</button></div>').join('');
  $('planGrid').innerHTML=plans.map(p=>'<div class="pkg '+(p.pop?'pop':'')+'" style="text-align:center">'+(p.pop?'<span class="tag">POPULAR</span>':'')+'<h3>'+p.n+' Plan</h3><div style="color:#64748b">'+p.clients+'</div><div class="price">৳'+p.price+'<small style="font-size:13px;color:#64748b">/mo</small></div><button class="btn '+(p.pop?'':'btn-ghost')+' btn-wide" onclick="toast(\'Subscription payment sofol (demo) — Plan: '+p.n+'\')">Pay Now</button></div>').join('')}
-$('ticketForm').onsubmit=e=>{e.preventDefault();complaints.unshift({id:'TKT-'+(305+complaints.length),customer:'Admin (Delta Demo ISP)',cat:$('tkSub').value,msg:$('tkMsg').value,status:'Open',pri:'Medium'});e.target.reset();renderComplaints();go('complaints');toast('Support ticket toiri hoyeche 🎫')};
+$('ticketForm').onsubmit=e=>{e.preventDefault();complaints.unshift({id:'TKT-'+(305+complaints.length),customer:'Admin (Delta Software LTD)',cat:$('tkSub').value,msg:$('tkMsg').value,status:'Open',pri:'Medium'});e.target.reset();renderComplaints();go('complaints');toast('Support ticket toiri hoyeche 🎫')};
 
 /* ================= CHARTS ================= */
 function drawCharts(){try{drawBars($('repChart'),[42000,51000,48000,62000,58000,71000],['Jul','Aug','Sep','Oct','Nov','Dec'],'#16a34a',true)}catch(e){}}
@@ -1726,6 +1746,7 @@ function exportDeepCSV(){let csv=DEEP.cols.join(',')+'\n';DEEP.rows.forEach(func
 function deepPing(){const lines=DEEP.rows.map(function(row,n){return '<div style="padding:7px 0;border-bottom:1px solid #e2e8f0">🏓 '+deepEsc(row[0])+' — Reply from router, time&lt;1ms (demo)</div>'}).join('')||'<p>Ping result demo</p>';
  openModal('<h2 style="margin-top:0">🏓 Ping Test</h2>'+lines+'<button class="btn btn-wide" style="margin-top:12px" onclick="closeModal()">Close</button>')}
 </script>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
 <script>
 const PANEL_VOUCHERS=[];
 function vcBars(seed){let h='',n=7;for(let i=0;i<seed.length;i++)n+=seed.charCodeAt(i);for(let i=0;i<34;i++){n=(n*31)%997;const w=(n%3)+1;h+='<span style="display:inline-block;width:'+w+'px;height:30px;background:#111827;margin:0 '+(n%2?'1px':'2px')+'px;vertical-align:top"></span>'}return h}
@@ -1756,6 +1777,22 @@ function genPanelVouchers(){
 function printPanelVouchers(){if(!PANEL_VOUCHERS.length){toast('Age voucher generate korun');return}window.print()}
 function downloadPanelVouchers(){if(!PANEL_VOUCHERS.length){toast('Age voucher generate korun');return}let csv='Serial,PIN,Package,Price,Validity\n';PANEL_VOUCHERS.forEach(function(v){csv+=[v.serial,v.pin,'"'+v.pkgName+'"',v.price,v.valid].join(',')+'\n'});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='delta-voucher-cards.csv';a.click();toast('CSV download hocche')}
 try{genPanelVouchers()}catch(e){}
+
+// ===== WhatsApp QR Connect (Baileys service) =====
+let waSocket=null, waPollTimer=null;
+function waEl(id){return document.getElementById(id)}
+function waCfg(){const u=waEl('waSvcUrl');const k=waEl('waApiKey');const t=waEl('waTenant');return {url:((u&&u.value)||'http://localhost:4001').replace(/\/+$/,''),key:(k&&k.value)||'',tenant:((t&&t.value)||'delta-main').trim()||'delta-main'}}
+function waSaveCfg(){try{localStorage.setItem('delta_wa_cfg',JSON.stringify(waCfg()))}catch(e){}}
+function waInitForm(){try{const c=JSON.parse(localStorage.getItem('delta_wa_cfg')||'null');if(!c)return;const u=waEl('waSvcUrl'),k=waEl('waApiKey'),t=waEl('waTenant');if(u&&c.url)u.value=c.url;if(k&&c.key)k.value=c.key;if(t&&c.tenant)t.value=c.tenant}catch(e){}}
+function waNoteMsg(m){const n=waEl('waNote');if(n)n.textContent=m}
+async function waApi(path,body){const c=waCfg();const r=await fetch(c.url+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','x-api-key':c.key},body:body?JSON.stringify(body):undefined});const d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d}
+function waHandleState(d){if(!d)return;const s=waEl('waStatus');if(s)s.textContent=d.status||'—';const u=waEl('waUser');if(u)u.textContent=(d.user&&d.user.id)?('✅ Connected: '+String(d.user.id).split(':')[0]):'';const wrap=waEl('waQrWrap'),img=waEl('waQrImg');if(d.qrDataUrl&&img){img.src=d.qrDataUrl;if(wrap)wrap.style.display='block'}else if(d.status==='connected'){if(wrap)wrap.style.display='none'}}
+async function waRefresh(manual){try{const c=waCfg();const d=await waApi('/api/whatsapp/status/'+encodeURIComponent(c.tenant));waHandleState(d)}catch(e){if(manual){const s=waEl('waStatus');if(s)s.textContent='error';waNoteMsg('⚠ Service-এ connect করা যাচ্ছে না — Service URL ও API Key ঠিক আছে কিনা দেখুন, এবং delta-whatsapp-qr-service (localhost:4001) চালু আছে তো? ('+e.message+')')}}}
+function waStartLive(){const c=waCfg();if(waPollTimer)clearInterval(waPollTimer);waPollTimer=setInterval(function(){waRefresh(false)},3000);try{if(typeof io!=='undefined'){if(waSocket){try{waSocket.disconnect()}catch(e){}}waSocket=io(c.url);waSocket.on('connect',function(){waSocket.emit('join:tenant',c.tenant)});waSocket.on('wa:qr',function(d){if(d&&d.tenantId===c.tenant)waHandleState({status:'qr_ready',qrDataUrl:d.qrDataUrl})});waSocket.on('wa:connected',function(d){if(d&&d.tenantId===c.tenant)waHandleState({status:'connected',user:d.user})});waSocket.on('wa:status',function(d){if(d&&d.tenantId===c.tenant)waHandleState({status:d.status})})}}catch(e){}}
+async function waConnect(){waSaveCfg();const s=waEl('waStatus');if(s)s.textContent='initializing';try{const c=waCfg();const d=await waApi('/api/whatsapp/connect',{tenantId:c.tenant});waHandleState(d);waNoteMsg('QR আসলে ফোনের WhatsApp → Linked Devices → Link a Device দিয়ে স্ক্যান করুন।')}catch(e){if(s)s.textContent='error';waNoteMsg('⚠ Connect করা যায়নি — Service URL / API Key দেখুন। Service চালু আছে তো? ('+e.message+')')}waStartLive()}
+async function waDisconnect(){waSaveCfg();try{const c=waCfg();await waApi('/api/whatsapp/disconnect',{tenantId:c.tenant})}catch(e){}if(waPollTimer)clearInterval(waPollTimer);if(waSocket){try{waSocket.disconnect()}catch(e){}waSocket=null}const s=waEl('waStatus');if(s)s.textContent='logged_out';const u=waEl('waUser');if(u)u.textContent='';const w=waEl('waQrWrap');if(w)w.style.display='none';waNoteMsg('Disconnect করা হয়েছে — আবার যুক্ত করতে QR Connect দিন।')}
+async function waSendTest(){const p=(waEl('waPhone')||{}).value||'';const m=(waEl('waMsg')||{}).value||'';if(!p.trim()||!m.trim()){waNoteMsg('⚠ Phone ও Message দুটোই দিন।');return}waSaveCfg();try{const c=waCfg();const d=await waApi('/api/whatsapp/send',{tenantId:c.tenant,phone:p.trim(),message:m.trim()});waNoteMsg('✅ Message পাঠানো হয়েছে ('+(d.jid||p)+')')}catch(e){waNoteMsg('⚠ Message পাঠানো যায়নি — WhatsApp connected আছে তো? ('+e.message+')')}}
+waInitForm();
 </script>
 </body>
 </html>

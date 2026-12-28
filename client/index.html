@@ -221,6 +221,7 @@ a{color:#7dd3fc}
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
         <button class="btn btn-green" style="width:auto;padding:11px 15px" onclick="openTv()">▶ Live TV খুলুন</button>
         <button class="btn btn-ghost" style="width:auto;padding:11px 15px" onclick="openExt('http://main.circleftp.net/')">🎬 Movies</button>
+        <button class="btn btn-ghost" style="width:auto;padding:11px 15px" onclick="showTab('tv',this)">📺 Live TV Player</button>
       </div>
     </div>
     <p style="text-align:center;color:#64748b;font-size:12px;line-height:1.8">সাহায্য লাগলে WhatsApp: <a href="https://wa.me/8801719394430" target="_blank">01719-394430</a><br>🌐 delta-software-ltd.vercel.app</p>
@@ -334,6 +335,15 @@ a{color:#7dd3fc}
           <h3 style="color:#fff;margin:6px 0 4px;font-size:20px">Delta Live TV</h3>
           <p style="color:#fee2e2;margin:0 0 14px;font-size:13px">সরাসরি live channel দেখুন — iptvidn.com</p>
           <button class="btn" style="width:auto;background:#fff;color:#dc2626;padding:12px 24px" onclick="openTv()">▶ Live TV চালু করুন</button>
+        </div>
+        <div class="rise" style="--i:2;background:#0b1220;border:1px solid #1e293b;border-radius:18px;padding:14px;margin-bottom:14px;color:#fff;box-shadow:0 10px 24px #00000055">
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><div style="font-size:30px;line-height:1">📺</div><div style="flex:1;min-width:0"><b style="font-size:16px">Delta Live TV Player</b><div id="tvNow" style="font-size:12.5px;color:#93c5fd;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">কোনো channel select করুন</div></div><span style="background:#dc2626;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.5px">● LIVE</span></div>
+          <video id="tvVideo" controls playsinline preload="none" style="width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block"></video>
+          <div id="tvErr" style="display:none;color:#fca5a5;font-size:12.5px;margin-top:8px;line-height:1.6"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px"><button class="btn" style="width:100%;background:#2563eb;color:#fff;padding:10px 16px" onclick="tvFullscreen()">⛶ Fullscreen</button><button class="btn btn-ghost" style="width:100%;background:rgba(255,255,255,.07);color:#fff;border-color:#475569;padding:10px 16px" onclick="stopTv()">⏹ Stop</button><button class="btn btn-ghost" style="width:100%;background:rgba(255,255,255,.07);color:#fff;border-color:#475569;padding:10px 16px" onclick="openTv()">🌐 iptvidn.com</button><button class="btn btn-ghost" style="width:100%;grid-column:span 2;background:rgba(124,58,237,.15);color:#c4b5fd;border-color:#7c3aed66;padding:10px 16px" onclick="openTvPlayer()">📺 Player APK (backup)</button></div>
+          <div style="display:flex;gap:8px;margin-top:12px"><input id="tvPlUrl" type="url" placeholder="আপনার m3u8 / m3u playlist link (admin-এর দেওয়া)" style="flex:1;min-width:0;background:#111827;border:1px solid #334155;color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;outline:none"><button class="btn" style="width:auto;background:#16a34a;color:#fff;padding:10px 16px" onclick="loadTvPlaylist()">Load</button></div>
+          <div id="tvChanList" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><span style="color:#94a3b8;font-size:13px">Channel loading…</span></div>
+          <p style="font-size:11.5px;color:#94a3b8;margin:10px 0 0;line-height:1.6">কোনো আলাদা APK install লাগবে না — সরাসরি app-এর ভেতরেই চলবে। উপরের demo channel গুলো test stream; আসল channel-এর জন্য admin-এর m3u/m3u8 playlist link Load করুন।</p>
         </div>
         <div class="ch-grid rise" style="--i:3">
           <div class="ch" style="background:linear-gradient(135deg,#1e3a8a,#2563eb)" onclick="openTv()"><span class="ping">🟢 LIVE</span><div class="play">▶</div><b>Live Channels</b><small>IPTV Server • Live</small></div>
@@ -477,8 +487,9 @@ a{color:#7dd3fc}
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="hls.min.js"></script>
 <script>
-const WEBSITE="https://delta-software-ltd.vercel.app", IPTV="https://iptvidn.com/", WA="https://wa.me/8801719394430";
+const WEBSITE="https://delta-software-ltd-ai.vercel.app", IPTV="https://iptvidn.com/", WA="https://wa.me/8801719394430", TV_APK="IPTVIDN-PRO.apk";
 /* 🔌 Real RADIUS API — delta-radius-api deploy করার পর এখানে তার URL বসান (শেষে / ছাড়া)।
    খালি "" রাখলে demo mode চলবে। অথবা localStorage-এ delta_api_base সেট করলেও হবে। */
 const API_BASE=((typeof localStorage!=="undefined"&&localStorage.getItem('delta_api_base'))||"").replace(/\/+$/,'');
@@ -506,6 +517,25 @@ function fillLogin(cid,mob){$('cidInput').value=cid;const m=$('mobileInput');if(
 function fillCid(c){const d=DEMO[c];fillLogin(c,d?d.mobile:'')}
 function openTv(){window.open(IPTV,'_blank')}
 function openExt(u){window.open(u,'_blank')}
+
+const TV_CHANNELS=[
+ {name:'🎬 Test Movie Stream',url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'},
+ {name:'🎥 Sintel Trailer',url:'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8'},
+ {name:'🍎 Apple BipBop Test',url:'https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8'},
+ {name:'🌊 Tears of Steel',url:'https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8'}
+];
+const DEFAULT_PLAYLIST="";
+let tvHls=null,tvChannels=TV_CHANNELS.slice(),tvCur="";
+function tvErr(m){const e=document.getElementById('tvErr');if(!e)return;if(m){e.textContent=m;e.style.display='block'}else e.style.display='none'}
+function renderTvChans(){const w=document.getElementById('tvChanList');if(!w)return;w.innerHTML=tvChannels.map(function(c,i){const on=c.url===tvCur;return '<button onclick="playTv('+i+')" style="padding:8px 13px;border-radius:999px;border:1px solid '+(on?'#2563eb':'#334155')+';cursor:pointer;background:'+(on?'#2563eb':'#1e293b')+';color:#fff;font-weight:'+(on?'700':'500')+';font-size:13px">'+c.name+'</button>'}).join('')||'<span style="color:#94a3b8;font-size:13px">Channel নেই — playlist link load করুন</span>'}
+function ensureHls(cb){if(typeof Hls!=='undefined')return cb();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js';s.onload=function(){cb()};s.onerror=function(){cb()};document.head.appendChild(s)}
+function playTv(i){const c=tvChannels[i];if(!c)return;const v=document.getElementById('tvVideo');if(!v)return;if(tvHls){try{tvHls.destroy()}catch(e){}tvHls=null}try{v.pause();v.removeAttribute('src');v.load()}catch(e){}const nw=document.getElementById('tvNow');if(nw)nw.textContent=c.name;tvCur=c.url;renderTvChans();tvErr('');const fail=function(){tvErr('চ্যানেলটি বর্তমানে লোড করা যাচ্ছে না (stream/CORS সমস্যা হতে পারে)। অন্য channel চেষ্টা করুন, বা নিচের 🌐 iptvidn.com / Player APK backup ব্যবহার করুন।')};ensureHls(function(){if(typeof Hls!=='undefined'&&Hls.isSupported()){tvHls=new Hls({enableWorker:true,lowLatencyMode:true});tvHls.loadSource(c.url);tvHls.attachMedia(v);tvHls.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){})});tvHls.on(Hls.Events.ERROR,function(e,d){if(d&&d.fatal)fail()})}else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.url;v.load();v.play().catch(function(){});v.onerror=fail}else fail()})}
+function stopTv(){const v=document.getElementById('tvVideo');if(tvHls){try{tvHls.destroy()}catch(e){}tvHls=null}if(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}}tvCur='';const n=document.getElementById('tvNow');if(n)n.textContent='কোনো channel select করুন';tvErr('');renderTvChans()}
+function tvFullscreen(){const v=document.getElementById('tvVideo');if(!v)return;if(v.requestFullscreen){v.requestFullscreen().catch(function(){})}else if(v.webkitRequestFullscreen){v.webkitRequestFullscreen()}}
+function parseM3U(txt){const out=[];const lines=txt.split(/\r?\n/);let name='';for(let k=0;k<lines.length;k++){const t=lines[k].trim();if(t.indexOf('#EXTINF')===0){const m=t.match(/,(.+)$/);name=m?m[1].trim():''}else if(t&&t.charAt(0)!=='#'&&/^https?:\/\//i.test(t)){out.push({name:name||('Channel '+(out.length+1)),url:t});name=''}}return out.slice(0,300)}
+async function loadTvPlaylist(url){const inp=document.getElementById('tvPlUrl');const u=((url||(inp?inp.value:''))||'').trim();if(!u){tvErr('আগে playlist link দিন।');return}tvErr('Playlist load হচ্ছে…');try{const r=await fetch(u);if(!r.ok)throw new Error('http');const txt=await r.text();if(txt.indexOf('#EXTM3U')>=0){const ch=parseM3U(txt);if(!ch.length)throw new Error('empty');tvChannels=ch;try{localStorage.setItem('delta_tv_playlist',u)}catch(e){}renderTvChans();tvErr('');playTv(0)}else if(/\.m3u8($|\?)/i.test(u)){tvChannels=[{name:'📺 Live Channel',url:u}];try{localStorage.setItem('delta_tv_playlist',u)}catch(e){}renderTvChans();playTv(0)}else{tvErr('এটি playlist/m3u8 link মনে হচ্ছে না — সঠিক link দিন।')}}catch(e){tvErr('Playlist load করা যায়নি — link/CORS ঠিক আছে কিনা দেখুন। সরাসরি একটি m3u8 link দিলেও চলবে।')}}
+function initTvPlayer(){if(window._tvReady){renderTvChans();return}window._tvReady=true;renderTvChans();try{const u=DEFAULT_PLAYLIST||localStorage.getItem('delta_tv_playlist')||'';if(u){const i=document.getElementById('tvPlUrl');if(i)i.value=u;loadTvPlaylist(u);return}}catch(e){}renderTvChans()}
+function openTvPlayer(){window.open(TV_APK,'_blank')}
 function copyCid(){if(!cur)return;const t=cur.cid;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('✅ CID copy হয়েছে: '+t)).catch(()=>toast('আপনার CID: '+t))}else toast('আপনার CID: '+t)}
 function demoLogin(cid,mobile){
  if(DEMO[cid])return Object.assign({cid:cid},DEMO[cid]);
@@ -586,7 +616,7 @@ function renderAll(){
  showTab('home');
 }
 function selGateway(g){selGw=g;renderAll();showTab('pay')}
-function showTab(name,btn){
+function showTab(name,btn){if(name==='tv')initTvPlayer();
  document.querySelectorAll('.tabpage').forEach(t=>t.classList.remove('active'));
  const el=$('tab-'+name);if(el)el.classList.add('active');
  document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.remove('active'));
@@ -704,7 +734,7 @@ function addMsg(html,cls){const d=document.createElement('div');d.className='msg
 function priyaReply(q){const s=q.toLowerCase();
  if(s.includes('ticket')||s.includes('টিকিট')||s.includes('সমস্যা')||s.includes('problem'))return{t:'🎫 Ticket দিতে চাইলে উপরের <b>নতুন Support Ticket</b> form-টা পূরণ করুন — সাথে সাথে Ticket ID পেয়ে যাবেন, আর status ওখানেই দেখতে পারবেন। জরুরি হলে WhatsApp: <b>01719-394430</b>',c:'audio/priya_reply_ticket.mp3'};
  if(s.includes('bill')||s.includes('বিল'))return cur&&cur.due>0?{t:'আপনার CID '+cur.cid+'-তে <b>'+bdt(cur.due)+'</b> বকেয়া আছে ('+cur.pkg+')। Billing tab থেকে '+selGw+' দিয়ে pay করতে পারবেন 😊',c:'audio/priya_reply_due.mp3'}:{t:'খুশির খবর! আপনার কোনো বকেয়া নেই — সব bill paid ✅',c:'audio/priya_reply_paid.mp3'};
- if(s.includes('tv')||s.includes('live'))return{t:'📺 Live TV দেখতে <b>Live TV tab</b>-এ যান — সেখানে IPTV server ও Main/New/HD movie server আছে। এক tap-এই খুলবে!',c:'audio/priya_reply_tv.mp3'};
+ if(s.includes('tv')||s.includes('live'))return{t:'📺 Live TV দেখতে <b>Live TV tab</b>-এ যান — সেখানে app-এর ভেতরেই in-app player-এ channel চালু হবে — কোনো আলাদা APK লাগবে না!',c:'audio/priya_reply_tv.mp3'};
  if(s.includes('speed')||s.includes('স্পিড')||s.includes('package'))return{t:'🚀 Speed বাড়াতে আমাদের package গুলো দেখুন — 20 Mbps ৳525 থেকে 80 Mbps ৳1260 পর্যন্ত। কোনটা নিতে চান বলুন, আমি সাহায্য করবো।',c:'audio/priya_reply_speed.mp3'};
  if(s.includes('voucher')||s.includes('ভাউচার'))return{t:'🎟 Hotspot voucher কিনতে Billing tab-এর Voucher section থেকে WhatsApp-এ message করুন — code সাথে সাথে পেয়ে যাবেন।',c:'audio/priya_reply_voucher.mp3'};
  if(s.includes('hello')||s.includes('hi')||s.includes('আসসালামু'))return{t:'ওয়ালাইকুম আসসালাম! 😊 Bolun, bill / package / Live TV / ticket — কোন বিষয়ে সাহায্য লাগবে?',c:'audio/priya_reply_hello.mp3'};
