@@ -1794,5 +1794,10 @@ async function waDisconnect(){waSaveCfg();try{const c=waCfg();await waApi('/api/
 async function waSendTest(){const p=(waEl('waPhone')||{}).value||'';const m=(waEl('waMsg')||{}).value||'';if(!p.trim()||!m.trim()){waNoteMsg('⚠ Phone ও Message দুটোই দিন।');return}waSaveCfg();try{const c=waCfg();const d=await waApi('/api/whatsapp/send',{tenantId:c.tenant,phone:p.trim(),message:m.trim()});waNoteMsg('✅ Message পাঠানো হয়েছে ('+(d.jid||p)+')')}catch(e){waNoteMsg('⚠ Message পাঠানো যায়নি — WhatsApp connected আছে তো? ('+e.message+')')}}
 waInitForm();
 </script>
+<!-- Vercel Speed Insights -->
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>
